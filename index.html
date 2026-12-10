@@ -110,10 +110,13 @@
     .hero-actions {
       display: flex;
       flex-wrap: wrap;
+      align-items: center;
       gap: 14px;
     }
     .btn-primary {
-      display: inline-block;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
       background-color: #ffffff;
       color: #0b5c8a;
       padding: 12px 24px;
@@ -126,20 +129,22 @@
       transform: translateY(-2px);
       box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
     }
-    .btn-wa-hero {
-      display: inline-block;
-      background-color: #16a34a;
+    .btn-wa-logo-only {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 48px;
+      height: 48px;
+      background-color: #22c55e;
       color: #ffffff;
-      padding: 12px 24px;
-      border-radius: 8px;
+      border-radius: 50%;
       text-decoration: none;
-      font-weight: 700;
-      transition: transform 0.2s, box-shadow 0.2s;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+      transition: transform 0.2s, background-color 0.2s;
     }
-    .btn-wa-hero:hover {
-      background-color: #15803d;
+    .btn-wa-logo-only:hover {
+      background-color: #16a34a;
       transform: translateY(-2px);
-      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
     }
     section {
       padding: 64px 24px;
@@ -346,6 +351,29 @@
       color: #e2e8f0;
       margin-bottom: 14px;
     }
+    .wa-logo-group {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+    .wa-icon-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 52px;
+      height: 52px;
+      background-color: #22c55e;
+      color: #ffffff;
+      border-radius: 50%;
+      text-decoration: none;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+      transition: transform 0.15s, background-color 0.15s;
+    }
+    .wa-icon-btn:hover {
+      background-color: #16a34a;
+      transform: translateY(-2px);
+    }
     .action-btn {
       display: block;
       width: 100%;
@@ -360,10 +388,6 @@
     .action-btn:hover {
       transform: translateY(-1px);
       opacity: 0.95;
-    }
-    .btn-wa {
-      background-color: #22c55e;
-      color: #052e16;
     }
     .btn-maps {
       background-color: #38bdf8;
@@ -395,6 +419,27 @@
       background: #0f172a;
       color: #94a3b8;
       font-size: 0.9rem;
+    }
+    .floating-wa {
+      position: fixed;
+      right: 22px;
+      bottom: 22px;
+      width: 56px;
+      height: 56px;
+      background-color: #22c55e;
+      color: #ffffff;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28);
+      z-index: 200;
+      transition: transform 0.2s, background-color 0.2s;
+    }
+    .floating-wa:hover {
+      background-color: #16a34a;
+      transform: scale(1.06);
     }
   </style>
 </head>
@@ -431,7 +476,11 @@
       </p>
       <div class="hero-actions">
         <a href="#tentang" class="btn-primary">Pelajari Selengkapnya</a>
-        <a href="https://wa.me/6281599807888?text=Halo%20LPK%20Ryota%2C%20saya%20ingin%20bertanya%20mengenai%20pendaftaran%20program%20ke%20Jepang." target="_blank" rel="noopener noreferrer" class="btn-wa-hero">Chat WhatsApp Sekarang</a>
+        <a href="https://wa.me/6281599807888?text=Halo%20LPK%20Ryota%2C%20saya%20ingin%20bertanya%20mengenai%20pendaftaran%20program%20ke%20Jepang." target="_blank" rel="noopener noreferrer" class="btn-wa-logo-only" aria-label="WhatsApp LPK Ryota" title="WhatsApp LPK Ryota">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M20.52 3.48A11.82 11.82 0 0 0 12.04 0C5.45 0 .09 5.36.09 11.95c0 2.1.55 4.16 1.6 5.97L0 24l6.25-1.64a11.9 11.9 0 0 0 5.79 1.48h.01c6.59 0 11.95-5.36 11.95-11.95 0-3.19-1.24-6.19-3.48-8.41zm-8.47 18.35h-.01a9.88 9.88 0 0 1-5.04-1.38l-.36-.21-3.71.97.99-3.62-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.12 1.03 6.99 2.9a9.83 9.83 0 0 1 2.89 7c0 5.45-4.44 9.89-9.89 9.89zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.05 1.02-1.05 2.49 0 1.47 1.07 2.89 1.22 3.09.15.2 2.11 3.22 5.11 4.52.71.31 1.27.49 1.7.63.72.23 1.37.2 1.89.12.58-.09 1.76-.72 2.01-1.41.25-.69.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35z"/>
+          </svg>
+        </a>
       </div>
     </div>
   </div>
@@ -593,12 +642,22 @@
         </div>
       </div>
       <div>
-        <h3>Hubungi Kami</h3>
-        <p>Klik tombol di bawah untuk langsung chat WhatsApp atau membuka akun resmi kami:</p>
-        <a href="https://wa.me/6281599807888?text=Halo%20LPK%20Ryota%2C%20saya%20ingin%20mendaftar%20%2F%20bertanya%20info%20program." target="_blank" rel="noopener noreferrer" class="action-btn btn-wa">WhatsApp 1: 0815-9980-7888</a>
-        <a href="https://wa.me/628132801588?text=Halo%20LPK%20Ryota%2C%20saya%20ingin%20mendaftar%20%2F%20bertanya%20info%20program." target="_blank" rel="noopener noreferrer" class="action-btn btn-wa">WhatsApp 2: 0813-2801-588</a>
-        <a href="https://instagram.com/lpk_ryota" target="_blank" rel="noopener noreferrer" class="action-btn btn-ig">Instagram: @lpk_ryota</a>
+        <h3>Kontak Kami</h3>
+        <p>WhatsApp (Logo):</p>
+        <div class="wa-logo-group">
+          <a href="https://wa.me/6281599807888?text=Halo%20LPK%20Ryota%2C%20saya%20ingin%20mendaftar%20%2F%20bertanya%20info%20program." target="_blank" rel="noopener noreferrer" class="wa-icon-btn" aria-label="WhatsApp 1 LPK Ryota" title="WhatsApp 1">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M20.52 3.48A11.82 11.82 0 0 0 12.04 0C5.45 0 .09 5.36.09 11.95c0 2.1.55 4.16 1.6 5.97L0 24l6.25-1.64a11.9 11.9 0 0 0 5.79 1.48h.01c6.59 0 11.95-5.36 11.95-11.95 0-3.19-1.24-6.19-3.48-8.41zm-8.47 18.35h-.01a9.88 9.88 0 0 1-5.04-1.38l-.36-.21-3.71.97.99-3.62-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.12 1.03 6.99 2.9a9.83 9.83 0 0 1 2.89 7c0 5.45-4.44 9.89-9.89 9.89zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.05 1.02-1.05 2.49 0 1.47 1.07 2.89 1.22 3.09.15.2 2.11 3.22 5.11 4.52.71.31 1.27.49 1.7.63.72.23 1.37.2 1.89.12.58-.09 1.76-.72 2.01-1.41.25-.69.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35z"/>
+            </svg>
+          </a>
+          <a href="https://wa.me/628132801588?text=Halo%20LPK%20Ryota%2C%20saya%20ingin%20mendaftar%20%2F%20bertanya%20info%20program." target="_blank" rel="noopener noreferrer" class="wa-icon-btn" aria-label="WhatsApp 2 LPK Ryota" title="WhatsApp 2">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M20.52 3.48A11.82 11.82 0 0 0 12.04 0C5.45 0 .09 5.36.09 11.95c0 2.1.55 4.16 1.6 5.97L0 24l6.25-1.64a11.9 11.9 0 0 0 5.79 1.48h.01c6.59 0 11.95-5.36 11.95-11.95 0-3.19-1.24-6.19-3.48-8.41zm-8.47 18.35h-.01a9.88 9.88 0 0 1-5.04-1.38l-.36-.21-3.71.97.99-3.62-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.12 1.03 6.99 2.9a9.83 9.83 0 0 1 2.89 7c0 5.45-4.44 9.89-9.89 9.89zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.05 1.02-1.05 2.49 0 1.47 1.07 2.89 1.22 3.09.15.2 2.11 3.22 5.11 4.52.71.31 1.27.49 1.7.63.72.23 1.37.2 1.89.12.58-.09 1.76-.72 2.01-1.41.25-.69.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35z"/>
+            </svg>
+          </a>
+        </div>
         <a href="mailto:lpkryota@gmail.com" class="action-btn btn-email">Email: lpkryota@gmail.com</a>
+        <a href="https://instagram.com/lpk_ryota" target="_blank" rel="noopener noreferrer" class="action-btn btn-ig">Instagram: @lpk_ryota</a>
       </div>
     </div>
   </section>
@@ -606,6 +665,13 @@
   <footer>
     &copy; 2026 LPK Ryota — PT Ryota Anugerah Nusantara (Under PT RHE Group). All rights reserved.
   </footer>
+
+  <!-- Tombol Logo WhatsApp Melayang -->
+  <a href="https://wa.me/6281599807888?text=Halo%20LPK%20Ryota%2C%20saya%20ingin%20bertanya%20mengenai%20pendaftaran%20program%20ke%20Jepang." target="_blank" rel="noopener noreferrer" class="floating-wa" aria-label="Chat WhatsApp LPK Ryota" title="Chat WhatsApp LPK Ryota">
+    <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M20.52 3.48A11.82 11.82 0 0 0 12.04 0C5.45 0 .09 5.36.09 11.95c0 2.1.55 4.16 1.6 5.97L0 24l6.25-1.64a11.9 11.9 0 0 0 5.79 1.48h.01c6.59 0 11.95-5.36 11.95-11.95 0-3.19-1.24-6.19-3.48-8.41zm-8.47 18.35h-.01a9.88 9.88 0 0 1-5.04-1.38l-.36-.21-3.71.97.99-3.62-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.12 1.03 6.99 2.9a9.83 9.83 0 0 1 2.89 7c0 5.45-4.44 9.89-9.89 9.89zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.05 1.02-1.05 2.49 0 1.47 1.07 2.89 1.22 3.09.15.2 2.11 3.22 5.11 4.52.71.31 1.27.49 1.7.63.72.23 1.37.2 1.89.12.58-.09 1.76-.72 2.01-1.41.25-.69.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35z"/>
+    </svg>
+  </a>
 
 </body>
 </html>
