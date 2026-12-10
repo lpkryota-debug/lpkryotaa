@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LPK Ryota Anugerah Nusantara - Under RHE Group</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    html {
+      scroll-behavior: smooth;
+    }
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      color: #1e293b;
+      line-height: 1.6;
+      background-color: #f8fafc;
+    }
+    header {
+      background-color: #1a2844;
+      color: #ffffff;
+      padding: 18px 24px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+    }
+    .nav-container {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .brand img {
+      height: 46px;
+      width: auto;
+      background: #ffffff;
+      padding: 3px 6px;
+      border-radius: 6px;
+      object-fit: contain;
+    }
+    .brand-text h1 {
+      font-size: 1.25rem;
+      letter-spacing: 0.5px;
+      font-weight: 800;
+    }
+    .brand-text span {
+      display: block;
+      font-size: 0.72rem;
+      letter-spacing: 1.5px;
+      color: #cbd5e1;
+      font-weight: 600;
+    }
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+    }
+    nav a {
+      color: #f1f5f9;
+      text-decoration: none;
+      font-size: 0.95rem;
+      font-weight: 600;
+      transition: color 0.2s;
+    }
+    nav a:hover {
+      color: #38bdf8;
+    }
+    .hero {
+      background: linear-gradient(135deg, #0b5c8a 0%, #0e7ab5 60%, #1693d1 100%);
+      color: #ffffff;
+      padding: 72px 24px;
+    }
+    .hero-container {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    .hero-tag {
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #e0f2fe;
+      margin-bottom: 14px;
+    }
+    .hero h2 {
+      font-size: 2.6rem;
+      line-height: 1.2;
+      font-weight: 800;
+      margin-bottom: 20px;
+      max-width: 650px;
+    }
+    .hero p {
+      font-size: 1.15rem;
+      max-width: 680px;
+      color: #f0f9ff;
+      margin-bottom: 28px;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+    .btn-primary {
+      display: inline-block;
+      background-color: #ffffff;
+      color: #0b5c8a;
+      padding: 12px 24px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 700;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
+    }
+    .btn-wa-hero {
+      display: inline-block;
+      background-color: #16a34a;
+      color: #ffffff;
+      padding: 12px 24px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 700;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .btn-wa-hero:hover {
+      background-color: #15803d;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
+    }
+    section {
+      padding: 64px 24px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    .section-title {
+      font-size: 1.85rem;
+      color: #1a2844;
+      margin-bottom: 12px;
+      font-weight: 800;
+    }
+    .section-subtitle {
+      color: #475569;
+      margin-bottom: 32px;
+      font-size: 1.02rem;
+    }
+    .about-card {
+      background: #ffffff;
+      border-radius: 14px;
+      padding: 32px;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+      border: 1px solid #e2e8f0;
+    }
+    .logo-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 28px;
+      padding-bottom: 24px;
+      margin-bottom: 24px;
+      border-bottom: 1px solid #e2e8f0;
+    }
+    .logo-row img {
+      height: 82px;
+      width: auto;
+      object-fit: contain;
+    }
+    .about-card p {
+      margin-bottom: 16px;
+      color: #334155;
+      font-size: 1.02rem;
+    }
+    .legal-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+      margin-top: 24px;
+    }
+    .legal-item {
+      background: #f1f5f9;
+      padding: 16px;
+      border-radius: 10px;
+      border-left: 4px solid #0e7ab5;
+    }
+    .legal-item strong {
+      display: block;
+      font-size: 0.85rem;
+      color: #475569;
+      margin-bottom: 4px;
+    }
+    .legal-item span {
+      font-weight: 700;
+      color: #0f172a;
+      font-size: 0.95rem;
+    }
+    .program-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 24px;
+    }
+    .program-card {
+      background: #ffffff;
+      border-radius: 14px;
+      padding: 28px;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+      border-top: 5px solid #0e7ab5;
+    }
+    .program-card.tokutei {
+      border-top-color: #dc2626;
+    }
+    .program-card h3 {
+      font-size: 1.35rem;
+      color: #1a2844;
+      margin-bottom: 6px;
+    }
+    .program-badge {
+      display: inline-block;
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #e0f2fe;
+      color: #0369a1;
+      margin-bottom: 14px;
+    }
+    .program-card.tokutei .program-badge {
+      background: #fee2e2;
+      color: #b91c1c;
+    }
+    .info-columns {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 24px;
+      margin-top: 28px;
+    }
+    .info-box {
+      background: #ffffff;
+      border-radius: 14px;
+      padding: 26px;
+      border: 1px solid #e2e8f0;
+    }
+    .info-box h4 {
+      font-size: 1.15rem;
+      color: #1a2844;
+      margin-bottom: 14px;
+    }
+    .info-box ul {
+      list-style: none;
+    }
+    .info-box li {
+      padding: 6px 0;
+      padding-left: 22px;
+      position: relative;
+      color: #334155;
+    }
+    .info-box li::before {
+      content: "✓";
+      position: absolute;
+      left: 0;
+      color: #0e7ab5;
+      font-weight: 800;
+    }
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 24px;
+    }
+    .gallery-card {
+      background: #ffffff;
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+      border: 1px solid #e2e8f0;
+    }
+    .gallery-card img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .gallery-card figcaption {
+      padding: 16px;
+      font-size: 0.95rem;
+      color: #334155;
+      font-weight: 600;
+    }
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+    }
+    .step-card {
+      background: #ffffff;
+      padding: 24px;
+      border-radius: 12px;
+      border: 1px solid #e2e8f0;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+    }
+    .step-num {
+      width: 36px;
+      height: 36px;
+      background: #1a2844;
+      color: #ffffff;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+    .step-card h4 {
+      margin-bottom: 8px;
+      color: #1a2844;
+      font-size: 1.08rem;
+    }
+    .step-card p {
+      font-size: 0.94rem;
+      color: #475569;
+    }
+    .contact-card {
+      background: #1a2844;
+      color: #ffffff;
+      border-radius: 16px;
+      padding: 36px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 28px;
+    }
+    .contact-card h3 {
+      font-size: 1.4rem;
+      margin-bottom: 12px;
+    }
+    .contact-card p {
+      color: #e2e8f0;
+      margin-bottom: 14px;
+    }
+    .action-btn {
+      display: block;
+      width: 100%;
+      text-align: center;
+      padding: 12px 16px;
+      border-radius: 10px;
+      font-weight: 700;
+      text-decoration: none;
+      margin-bottom: 10px;
+      transition: transform 0.15s, opacity 0.15s;
+    }
+    .action-btn:hover {
+      transform: translateY(-1px);
+      opacity: 0.95;
+    }
+    .btn-wa {
+      background-color: #22c55e;
+      color: #052e16;
+    }
+    .btn-maps {
+      background-color: #38bdf8;
+      color: #082f49;
+    }
+    .btn-ig {
+      background-color: #f43f5e;
+      color: #ffffff;
+    }
+    .btn-email {
+      background-color: #e2e8f0;
+      color: #0f172a;
+    }
+    .map-embed-box {
+      margin-top: 12px;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+    .map-embed-box iframe {
+      width: 100%;
+      height: 220px;
+      border: 0;
+      display: block;
+    }
+    footer {
+      text-align: center;
+      padding: 24px;
+      background: #0f172a;
+      color: #94a3b8;
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header & Navigasi -->
+  <header>
+    <div class="nav-container">
+      <div class="brand">
+        <img src="images/logo-ryota.jpg" alt="Logo LPK Ryota">
+        <div class="brand-text">
+          <h1>LPK RYOTA</h1>
+          <span>UNDER RHE GROUP</span>
+        </div>
+      </div>
+      <nav>
+        <a href="#beranda">Beranda</a>
+        <a href="#tentang">Tentang</a>
+        <a href="#program">Program</a>
+        <a href="#galeri">Galeri</a>
+        <a href="#alur">Alur</a>
+        <a href="#lokasi">Lokasi &amp; Kontak</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Beranda / Hero -->
+  <div id="beranda" class="hero">
+    <div class="hero-container">
+      <div class="hero-tag">Lembaga Pelatihan Kerja</div>
+      <h2>Siapkan Diri, Raih Masa Depan.</h2>
+      <p>
+        LPK Ryota, di bawah naungan RHE Group, mendampingi peserta mempelajari bahasa Jepang dan mempersiapkan diri untuk bekerja di Jepang secara resmi dan terpercaya.
+      </p>
+      <div class="hero-actions">
+        <a href="#tentang" class="btn-primary">Pelajari Selengkapnya</a>
+        <a href="https://wa.me/6281599807888?text=Halo%20LPK%20Ryota%2C%20saya%20ingin%20bertanya%20mengenai%20pendaftaran%20program%20ke%20Jepang." target="_blank" rel="noopener noreferrer" class="btn-wa-hero">Chat WhatsApp Sekarang</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tentang Kami -->
+  <section id="tentang">
+    <h2 class="section-title">Tentang Kami</h2>
+    <p class="section-subtitle">Lembaga pelatihan bahasa Jepang dan persiapan kerja ke Jepang yang profesional dan berizin resmi.</p>
+
+    <div class="about-card">
+      <div class="logo-row">
+        <img src="images/logo-ryota.jpg" alt="Logo PT Ryota Anugerah Nusantara">
+        <img src="images/logo-rhe.jpg" alt="Logo PT RHE Group">
+      </div>
+
+      <p>
+        <strong>LPK Ryota</strong> berada di bawah naungan <strong>SO dan P3MI PT RHE Group</strong>, yakni Lembaga Pengirim Pemagangan / <em>Sending Organization</em> (SO) Kementerian Ketenagakerjaan RI No. <strong>2/392/HK.03.01/11/2025</strong> serta Perusahaan Penempatan Pekerja Migran Indonesia (P3MI) Kementerian Perlindungan Pekerja Migran Indonesia (P2MI) No. <strong>130423002925800009</strong>.
+      </p>
+      <p>
+        Operasional dan pelatihan dijalankan di bawah badan hukum <strong>PT RYOTA ANUGERAH NUSANTARA</strong> dengan pengesahan Kemenkumham RI Nomor <strong>AHU-A018228.AH.01.31.Tahun 2026</strong> dan Nomor Induk Berusaha (<strong>NIB</strong>) <strong>2710260103313</strong>.
+      </p>
+
+      <div class="legal-grid">
+        <div class="legal-item">
+          <strong>Badan Hukum LPK</strong>
+          <span>PT RYOTA ANUGERAH NUSANTARA</span>
+        </div>
+        <div class="legal-item">
+          <strong>SK AHU &amp; NIB</strong>
+          <span>AHU-A018228.AH.01.31.Tahun 2026<br>NIB. 2710260103313</span>
+        </div>
+        <div class="legal-item">
+          <strong>Izin SO Kemnaker RI (PT RHE Group)</strong>
+          <span>No. 2/392/HK.03.01/11/2025</span>
+        </div>
+        <div class="legal-item">
+          <strong>Izin P3MI / P2MI (PT RHE Group)</strong>
+          <span>No. 130423002925800009</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Program -->
+  <section id="program">
+    <h2 class="section-title">Program Persiapan ke Jepang</h2>
+    <p class="section-subtitle">Jalur resmi pelatihan dan penempatan kerja ke Jepang bersama LPK Ryota &amp; PT RHE Group.</p>
+
+    <div class="program-grid">
+      <div class="program-card">
+        <span class="program-badge">Program Pemagangan / Pengembangan</span>
+        <h3>Ikusei Shuurou</h3>
+        <p>
+          Program pengembangan dan pelatihan kerja resmi ke Jepang dengan pembekalan bahasa Jepang intensif, budaya kerja, kedisiplinan, dan kesiapan keterampilan sebelum keberangkatan.
+        </p>
+      </div>
+
+      <div class="program-card tokutei">
+        <span class="program-badge">Specified Skilled Worker (SSW)</span>
+        <h3>Tokutei Ginou</h3>
+        <p>
+          Program pekerja berketerampilan spesifik untuk bekerja secara profesional di berbagai sektor industri di Jepang sesuai standar kompetensi bahasa dan keahlian kerja Jepang.
+        </p>
+      </div>
+    </div>
+
+    <div class="info-columns">
+      <div class="info-box">
+        <h4>Syarat Pendaftaran</h4>
+        <ul>
+          <li>KTP (Kartu Tanda Penduduk)</li>
+          <li>KK (Kartu Keluarga)</li>
+          <li>Akta Kelahiran</li>
+          <li>Ijazah SD – Terakhir</li>
+          <li>Hasil MCU (Medical Check Up)</li>
+          <li>Pas foto ukuran 4x6 cm</li>
+        </ul>
+      </div>
+
+      <div class="info-box">
+        <h4>Fasilitas Unggulan</h4>
+        <ul>
+          <li>Ruang Kelas Nyaman</li>
+          <li>Kelas Bahasa Jepang Intensif</li>
+          <li>Pelatihan Budaya &amp; Etos Kerja Jepang</li>
+          <li>Mushola</li>
+          <li>Perlengkapan Belajar (ATK)</li>
+          <li>Seragam &amp; Kaos LPK</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Galeri Foto -->
+  <section id="galeri">
+    <h2 class="section-title">Dokumentasi &amp; Informasi LPK</h2>
+    <p class="section-subtitle">Kegiatan pelatihan, pembinaan siswa, dan brosur resmi LPK Ryota Anugerah Nusantara.</p>
+
+    <div class="gallery-grid">
+      <figure class="gallery-card">
+        <img src="images/galeri-jepang.jpg" alt="Peserta LPK Ryota dengan latar Gunung Fuji">
+        <figcaption>Semangat dan kesiapan peserta LPK Ryota menuju karier di Jepang</figcaption>
+      </figure>
+      <figure class="gallery-card">
+        <img src="images/brosur-lpk.jpg" alt="Brosur Program Ikusei Shuurou dan Tokutei Ginou LPK Ryota">
+        <figcaption>Informasi lengkap program Ikusei Shuurou, Tokutei Ginou, syarat, dan fasilitas LPK Ryota</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- Alur Pendaftaran -->
+  <section id="alur">
+    <h2 class="section-title">Alur Pendaftaran &amp; Keberangkatan</h2>
+    <p class="section-subtitle">Enam tahapan resmi dari pendaftaran administrasi hingga keberangkatan ke Jepang.</p>
+
+    <div class="steps-grid">
+      <div class="step-card">
+        <div class="step-num">1</div>
+        <h4>Pendaftaran Administrasi</h4>
+        <p>Melengkapi dan memverifikasi berkas persyaratan administrasi calon peserta di LPK Ryota.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-num">2</div>
+        <h4>Seleksi Awal</h4>
+        <p>Mengikuti tahap seleksi awal berupa wawancara dan tes fisik untuk mengukur kesiapan peserta.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-num">3</div>
+        <h4>Pelatihan Bahasa &amp; Budaya</h4>
+        <p>Mengikuti pendidikan bahasa Jepang, budaya kerja, dan pembinaan kedisiplinan di LPK/PT.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-num">4</div>
+        <h4>Wawancara Jepang (Interview)</h4>
+        <p>Proses wawancara langsung dengan pihak user atau lembaga pengirim/penerima di Jepang.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-num">5</div>
+        <h4>Pengurusan Dokumen / Visa</h4>
+        <p>Pengurusan dokumen penempatan resmi, Certificate of Eligibility (CoE), dan visa ke Jepang.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-num">6</div>
+        <h4>Proses Keberangkatan</h4>
+        <p>Pemantapan pra-keberangkatan dan pemberangkatan resmi peserta menuju Jepang.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Lokasi & Kontak -->
+  <section id="lokasi">
+    <div class="contact-card">
+      <div>
+        <h3>Lokasi LPK Ryota</h3>
+        <p>Mekarsari RT 03 RW 05, Mandisari, Kec. Parakan, Kab. Temanggung, Jawa Tengah</p>
+        <a href="https://share.google/COuzGuJ9C9h8YpeBn" target="_blank" rel="noopener noreferrer" class="action-btn btn-maps">Buka di Google Maps</a>
+        <div class="map-embed-box">
+          <iframe src="https://www.google.com/maps?q=Mandisari,Parakan,Temanggung,Jawa+Tengah&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Peta Lokasi LPK Ryota"></iframe>
+        </div>
+      </div>
+      <div>
+        <h3>Hubungi Kami</h3>
+        <p>Klik tombol di bawah untuk langsung chat WhatsApp atau membuka akun resmi kami:</p>
+        <a href="https://wa.me/6281599807888?text=Halo%20LPK%20Ryota%2C%20saya%20ingin%20mendaftar%20%2F%20bertanya%20info%20program." target="_blank" rel="noopener noreferrer" class="action-btn btn-wa">WhatsApp 1: 0815-9980-7888</a>
+        <a href="https://wa.me/628132801588?text=Halo%20LPK%20Ryota%2C%20saya%20ingin%20mendaftar%20%2F%20bertanya%20info%20program." target="_blank" rel="noopener noreferrer" class="action-btn btn-wa">WhatsApp 2: 0813-2801-588</a>
+        <a href="https://instagram.com/lpk_ryota" target="_blank" rel="noopener noreferrer" class="action-btn btn-ig">Instagram: @lpk_ryota</a>
+        <a href="mailto:lpkryota@gmail.com" class="action-btn btn-email">Email: lpkryota@gmail.com</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    &copy; 2026 LPK Ryota — PT Ryota Anugerah Nusantara (Under PT RHE Group). All rights reserved.
+  </footer>
+
+</body>
+</html>
